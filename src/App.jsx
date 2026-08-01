@@ -5,10 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 
 
 import heart from "./assets/pixel-heart.png";
-import star from "./assets/pixel-star.png";
-import cloud from "./assets/pixel-cloud.png";
-import sparkle from "./assets/pixel-sparkle.png";
-import flower from "./assets/pixel-flower.png";
 
 function App(){
 
@@ -142,35 +138,16 @@ function App(){
         <motion.img
             src={heart}
             className="
-                absolute
-                top-10
-                left-10
-                w-8
-                opacity-80
-                pointer-events-none
-                select-none
-            "
+              absolute
+              top-6
+              left-6
+              w-8
+              opacity-80
+              pointer-events-none
+          "
             animate={{ y: [-4, 4, -4] }}
             transition={{
                 duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut"
-            }}
-        />
-
-        <motion.img
-            src={cloud}
-            className="
-                absolute
-                top-40
-                left-1/4
-                w-20
-                opacity-50
-                pointer-events-none
-            "
-            animate={{ x: [-10, 10, -10] }}
-            transition={{
-                duration: 12,
                 repeat: Infinity,
                 ease: "easeInOut"
             }}
