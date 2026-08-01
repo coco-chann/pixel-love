@@ -2,11 +2,16 @@ import { useState, useEffect } from "react";
 import MemoryCard from "./components/MemoryCard";
 import AddMemoryForm from "./components/AddMemoryForm";
 import { motion, AnimatePresence } from "framer-motion";
+import { useRef } from "react";
 
-
+import music from "./assets/music/Katawaredoki.mp3";
 import heart from "./assets/pixel-heart.png";
 
 function App(){
+
+  const audioRef = useRef(new Audio(music));
+
+  const [isPlaying, setIsPlaying] = useState(false);
 
   const initialMemories = [
     {
@@ -22,6 +27,17 @@ function App(){
       description: "Watched Interstellar together."
     }
   ];
+
+  function toggleMusic() {
+    if(isPlaying) {
+      audioRef.current.pause();
+    }
+    else{
+      audioRef.current.play();
+    }
+    setIsPlaying(!isPlaying);
+  }
+
   const [showForm, setShowForm] = useState(false);
   const [selectedMemory, setSelectedMemory] = useState(null);
   const [memories, setMemories] = useState(function () {
@@ -34,6 +50,10 @@ function App(){
     return JSON.parse(saved);
   });
   
+  useEffect(() => {
+      audioRef.current.loop = true;
+  }, []);
+
   useEffect(() => {
     if (selectedMemory) {
       document.body.style.overflow = "hidden";
@@ -152,6 +172,29 @@ function App(){
                 ease: "easeInOut"
             }}
         />
+        <motion.button
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={toggleMusic}
+          className="
+              fixed
+              top-6
+              right-6
+              z-50
+              bg-pink-500
+              text-white
+              rounded-full
+              w-12
+              h-12
+              shadow-lg
+              flex
+              items-center
+              justify-center
+              cursor-pointer
+          "
+      >
+          {isPlaying ? "🎵" : "🔇"}
+      </motion.button>
     </>
       <div className="max-w-6xl mx-auto px-8 py-10">
         <header className="relative mb-12 text-center">
